@@ -678,7 +678,7 @@
     <section class="cutscene-scene friends active">
       <div class="cutscene-kicker">Обычный вечер</div>
       <div class="cutscene-art"><span class="cutscene-person">🚶🏻‍♂️</span><span class="cutscene-person">🧑🏻</span><span class="cutscene-person">🧔🏻</span></div>
-      <div class="cutscene-caption">Семёнов приходит к друзьям и начинает хвастаться…</div>
+      <div class="cutscene-caption">Ты приходишь к друзьям и решаешь повыебваться…</div>
     </section>
     <section class="cutscene-scene laugh">
       <div class="cutscene-kicker">Большая новость</div>
@@ -688,24 +688,24 @@
     <section class="cutscene-scene blush">
       <div class="cutscene-kicker">Неловкая пауза</div>
       <div class="cutscene-art"><span class="cutscene-person">🧑🏻‍🔧</span><span class="cutscene-person">😳</span></div>
-      <div class="cutscene-caption">Семёнов краснеет от стыда. Друзья всё ещё смеются…</div>
+      <div class="cutscene-caption"Ты краснеешь от стыда. Друзья всё ещё смеются…</div>
     </section>
     <section class="cutscene-scene thought">
-      <div class="cutscene-kicker">В голове у Семёнова</div>
+      <div class="cutscene-kicker">В мыслях</div>
       <div class="cutscene-art"><span class="cutscene-person">🧑🏻‍🔧</span><span class="cutscene-person">💭</span></div>
-      <div class="cutscene-caption">«Ну ничего, я вам ещё покажу, кто Larp Boss».</div>
+      <div class="cutscene-caption">«Ну ничего, я вам ещё покажу, кто тут босс».</div>
     </section>
     <section class="cutscene-scene night">
       <div class="cutscene-kicker">Поздняя ночь</div>
       <div class="cutscene-art"><span class="cutscene-person">🌙</span><span class="cutscene-person">🏠</span><span class="cutscene-person">🥷🏻</span><span class="cutscene-person">🚰</span></div>
-      <div class="cutscene-caption">Семёнов пробирается в дом начальника…<br>Пора забирать золотой смеситель.</div>
+      <div class="cutscene-caption">Ты пробираешься в дом начальника…<br>Пора забирать золотой смеситель.</div>
     </section>
   </div>
 
 
   <div class="header">
 
-    <div class="title">Steal Smesitel beta 0.67 (hardcore for egor)</div>
+    <div class="title">Steal Smesitel beta 0.7 </div>
 
     <button class="btn-small" id="soundToggle">🔊 Звук: ВКЛ</button>
 
@@ -735,7 +735,7 @@
 
   <div class="scene-container">
 
-    <div class="status-banner" id="statusBanner">Откручивай смеситель!</div>
+    <div class="status-banner" id="statusBanner">Спизди смеситель!</div>
 
 
 
@@ -897,7 +897,7 @@
 
         <!-- Аккуратная надпись Агата<3 внутри футболки -->
 
-        <text x="0" y="36" font-size="9" font-weight="700" fill="#2d3748" text-anchor="middle" letter-spacing="0.2">Агата<tspan fill="#e53e3e"><3</tspan></text>
+        <text x="0" y="36" font-size="9" font-weight="700" fill="#2d3748" text-anchor="middle" letter-spacing="0.2">пиво<tspan fill="#e53e3e"><3</tspan></text>
 
 
 
@@ -1596,7 +1596,7 @@
 
       currentLevel += 1;
 
-      overlayText.textContent = `Отличная работа, ${playerName}! Но дальше будет сложнее: начальник станет чаще пердеть, а времени на укрытие будет меньше. Готов к уровню ${currentLevel}?`;
+      overlayText.textContent = `Отличная работа, ${playerName}! Это было очень аккуратненько🥶`;
 
       startBtn.textContent = `Спиздить еще один ${currentLevel}`;
 
@@ -1604,9 +1604,9 @@
 
       sfx.caught();
 
-      overlayTitle.textContent = 'Пизда 🥶🥶🥶';
+      overlayTitle.textContent = 'Пизда 🚨';
 
-      overlayText.textContent = 'Начальник открыл дверь и отхуярил Семёнова гаечным ключом по горбу. -aura';
+      overlayText.textContent = 'Начальник открыл дверь и отхуярил тебя гаечным ключом по горбу. -aura';
 
       startBtn.textContent = 'Попробовать снова';
 
@@ -1632,7 +1632,7 @@
 
       hideBtn.classList.add('active');
 
-      hideBtn.textContent = '🛁 Дрочим (Нажми, чтобы выйти)';
+      hideBtn.textContent = 'Сидим не рыпаемся (Нажми, чтобы выйти)';
 
     } else {
 
@@ -1640,7 +1640,7 @@
 
       hideBtn.classList.remove('active');
 
-      hideBtn.textContent = '🛁 Подрочить';
+      hideBtn.textContent = 'Спрятаться';
 
     }
 
@@ -1692,7 +1692,7 @@
 
       bossChar.setAttribute('opacity', '0');
 
-      statusBanner.textContent = 'Начальник идёт срать! Прячься!';
+      statusBanner.textContent = 'Начальник услышал возню! Прячься!';
 
       statusBanner.className = 'status-banner status-warn';
 
@@ -1702,7 +1702,7 @@
 
       bossChar.setAttribute('opacity', '1');
 
-      statusBanner.textContent = 'НАЧАЛЬНИК НАПЕРДЕЛ!';
+      statusBanner.textContent = 'НАЧАЛЬНИК ПАЛИТ!';
 
       statusBanner.className = 'status-banner status-danger';
 
