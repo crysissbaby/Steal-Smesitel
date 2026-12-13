@@ -532,14 +532,14 @@
     overlay.classList.remove('hidden');
     if (won) {
       sfx.win();
-      overlayTitle.textContent = '🎉 Успех! Смеситель твой!';
+      overlayTitle.textContent = '🎉 Смеситель спизжен. это было очень аккуратненько!';
       overlayText.textContent = 'Семёнов аккуратно спиздил смеситель за пол ляма и съебался. Начальник в ахуе!';
-      startBtn.textContent = 'Сыграть ещё раз';
+      startBtn.textContent = 'Спиздить ещё один?';
     } else {
       sfx.caught();
-      overlayTitle.textContent = '🚨 Попался с поличным!';
-      overlayText.textContent = 'Начальник открыл дверь и увидел Семёнова с гаечным ключом у смесителя. Премии точно не будет!';
-      startBtn.textContent = 'Попробовать снова';
+      overlayTitle.textContent = '🚨пизда!';
+      overlayText.textContent = 'Начальник открыл дверь и отхуярил Семёнова гаечным ключом по горбу. -aura';
+      startBtn.textContent = 'Ещё разок?';
     }
   }
 
@@ -551,7 +551,7 @@
     if (isHidden) {
       semenov.setAttribute('transform', 'translate(378, 378) scale(0.8)');
       hideBtn.classList.add('active');
-      hideBtn.textContent = '🛁 В укрытии (Нажми, чтобы выйти)';
+      hideBtn.textContent = '🛁 Дрочим (Нажми, чтобы выйти)';
     } else {
       semenov.setAttribute('transform', 'translate(178, 295)');
       hideBtn.classList.remove('active');
