@@ -191,16 +191,24 @@
   .overlay {
     position: absolute;
     inset: 0;
-    background: rgba(26, 32, 44, 0.94);
+    background: rgba(26, 32, 44, 0.96);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 18px 20px 24px;
     text-align: center;
     z-index: 10;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .overlay.hidden { display: none; }
+  .overlay h2 { flex: 0 0 auto; margin: 0 0 2px; }
+  .overlay p { flex: 0 0 auto; margin: 0 0 8px; }
+  .overlay .btn-start { flex: 0 0 auto; min-height: 52px; }
+  .overlay #startBtn { order: 4; margin-top: 2px; }
+  .overlay .leaderboard { order: 5; flex: 0 0 auto; max-height: 145px; overflow-y: auto; margin: 4px 0 0; }
   .overlay h2 { font-size: 24px; margin-bottom: 12px; color: #f6e05e; }
   .overlay p { font-size: 15px; color: #e2e8f0; max-width: 360px; margin-bottom: 24px; line-height: 1.5; }
   .btn-start {
@@ -413,11 +421,11 @@
       <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="Твоё имя" aria-label="Имя игрока">
       <button class="btn-start" id="saveNameBtn" type="button">Сохранить имя</button>
       <p id="nameStatus" class="name-status">Сначала введи и сохрани имя игрока</p>
+      <button class="btn-start" id="startBtn" type="button" disabled>Играть</button>
       <div id="leaderboard" class="leaderboard">
         <h3>🏆 Таблица лидеров</h3>
         <ol id="leaderboardList"><li class="empty-leaderboard">Пока здесь никого нет</li></ol>
       </div>
-      <button class="btn-start" id="startBtn" disabled>Играть</button>
     </div>
   </div>
 
@@ -645,6 +653,8 @@
   saveNameBtn.style.display = 'block';
   nameStatus.style.display = 'block';
   startBtn.disabled = true;
+  startBtn.style.display = 'block';
+  startBtn.textContent = 'Играть';
   levelText.textContent = currentLevel;
   renderLeaderboard();
 
