@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -217,6 +218,17 @@
     box-shadow: 0 6px 20px rgba(72, 187, 120, 0.45);
   }
   .btn-start:active { background: #38a169; transform: scale(0.98); }
+  .btn-start:disabled {
+    background: #718096;
+    box-shadow: none;
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .name-status {
+    margin: -10px 0 14px;
+    color: #9ae6b4;
+    font-size: 13px;
+  }
   #playerName {
     width: 100%;
     max-width: 280px;
@@ -267,7 +279,7 @@
 <div class="game-wrapper">
   <div class="header">
     <div class="title">🔧 Смеситель за 500 000 ₽</div>
-    <button class="btn-small" id="soundToggle">🔊 Звук: ВКЛ</button>
+        <button class="btn-small" id="soundToggle">🔊 Звук: ВКЛ</button>
   </div>
 
   <div class="progress-bar-container">
@@ -400,11 +412,13 @@
       <h2 id="overlayTitle">Операция «Смеситель»</h2>
       <p id="overlayText">Введи своё имя, чтобы попасть в таблицу лидеров. Открути элитный смеситель за 500 000 ₽ и не попадись начальнику!</p>
       <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="Твоё имя" aria-label="Имя игрока">
+      <button class="btn-start" id="saveNameBtn" type="button">Сохранить имя</button>
+      <p id="nameStatus" class="name-status">Сначала введи и сохрани имя игрока</p>
       <div id="leaderboard" class="leaderboard">
         <h3>🏆 Таблица лидеров</h3>
         <ol id="leaderboardList"><li class="empty-leaderboard">Пока здесь никого нет</li></ol>
       </div>
-      <button class="btn-start" id="startBtn">Начать дело</button>
+      <button class="btn-start" id="startBtn" disabled>Играть</button>
     </div>
   </div>
 
@@ -491,6 +505,8 @@
   const overlayTitle = document.getElementById('overlayTitle');
   const overlayText = document.getElementById('overlayText');
   const startBtn = document.getElementById('startBtn');
+  const saveNameBtn = document.getElementById('saveNameBtn');
+  const nameStatus = document.getElementById('nameStatus');
   const workBtn = document.getElementById('workBtn');
   const hideBtn = document.getElementById('hideBtn');
   const soundToggle = document.getElementById('soundToggle');
@@ -543,249 +559,3 @@
       leaderboardList.appendChild(item);
     });
   }
-
-  function saveWin() {
-    if (!playerName) return;
-    const entries = getLeaderboard();
-    const existing = entries.find((entry) => entry.name.toLowerCase() === playerName.toLowerCase());
-    if (existing) {
-      existing.wins += 1;
-    } else {
-      entries.push({ name: playerName, wins: 1 });
-    }
-    try {
-      localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(entries));
-    } catch (error) {
-      console.warn('Не удалось сохранить таблицу лидеров:', error);
-    }
-    renderLeaderboard();
-  }
-
-  // С каждым уровнем Семёнов работает медленнее, а начальник приходит чаще.
-  function getDifficulty() {
-    return {
-      workRate: Math.max(5.8, 13.5 - (currentLevel - 1) * 1.15),
-      waitMin: Math.max(0.65, 2.5 - (currentLevel - 1) * 0.22),
-      waitRange: Math.max(0.45, 2.5 - (currentLevel - 1) * 0.18),
-      approachMin: Math.max(0.45, 1.15 - (currentLevel - 1) * 0.07),
-      approachRange: Math.max(0.2, 0.55 - (currentLevel - 1) * 0.025),
-      peekMin: Math.min(4.5, 1.6 + (currentLevel - 1) * 0.22),
-      peekRange: Math.min(1.8, 0.8 + (currentLevel - 1) * 0.06)
-    };
-  }
-
-  function startGame() {
-    if (state === 'idle') {
-      const enteredName = playerNameInput.value.trim();
-      if (!enteredName) {
-        playerNameInput.focus();
-        playerNameInput.setCustomValidity('Сначала введи своё имя');
-        playerNameInput.reportValidity();
-        return;
-      }
-      playerNameInput.setCustomValidity('');
-      playerName = enteredName.slice(0, 20);
-      playerNameInput.disabled = true;
-      playerNameInput.style.display = 'none';
-    }
-    sfx.init();
-    state = 'playing';
-    progress = 0;
-    isWorking = false;
-    isHidden = false;
-    bossPhase = 'away';
-    const difficulty = getDifficulty();
-    phaseTimer = difficulty.waitMin + Math.random() * difficulty.waitRange;
-    levelText.textContent = currentLevel;
-    stepSoundTimer = 0;
-    wrenchSoundTimer = 0;
-
-    overlay.classList.add('hidden');
-    updateVisuals(0);
-    lastTime = performance.now();
-    requestAnimationFrame(gameLoop);
-  }
-
-  startBtn.addEventListener('click', startGame);
-  playerNameInput.addEventListener('input', () => playerNameInput.setCustomValidity(''));
-  levelText.textContent = currentLevel;
-  renderLeaderboard();
-
-  const startWork = (e) => {
-    if (e) e.preventDefault();
-    if (state !== 'playing') return;
-    isHidden = false;
-    isWorking = true;
-    workBtn.classList.add('working');
-  };
-  const stopWork = () => {
-    isWorking = false;
-    workBtn.classList.remove('working');
-  };
-  const toggleHide = (e) => {
-    if (e) e.preventDefault();
-    if (state !== 'playing') return;
-    stopWork();
-    if (!isHidden) {
-      isHidden = true;
-      sfx.hideWhoosh();
-    } else {
-      isHidden = false;
-    }
-  };
-
-  // Pointer events для мгновенного отклика на тачскринах и мышке
-  workBtn.addEventListener('pointerdown', startWork);
-  window.addEventListener('pointerup', stopWork);
-  window.addEventListener('pointercancel', stopWork);
-  hideBtn.addEventListener('pointerdown', toggleHide);
-
-  window.addEventListener('keydown', (e) => {
-    if (state !== 'playing') return;
-    if (e.code === 'Space' || e.code === 'KeyE') {
-      e.preventDefault();
-      if (!isWorking) startWork();
-    }
-    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyS' || e.code === 'ArrowDown') {
-      e.preventDefault();
-      if (!isHidden) {
-        stopWork();
-        isHidden = true;
-        sfx.hideWhoosh();
-      }
-    }
-  });
-
-  window.addEventListener('keyup', (e) => {
-    if (e.code === 'Space' || e.code === 'KeyE') {
-      stopWork();
-    }
-  });
-
-  function endGame(won) {
-    state = won ? 'won' : 'lost';
-    stopWork();
-    overlay.classList.remove('hidden');
-    if (won) {
-      saveWin();
-      sfx.win();
-      overlayTitle.textContent = `🎉 Уровень ${currentLevel} пройден!`;
-      currentLevel += 1;
-      overlayText.textContent = `Отличная работа, ${playerName}! Но дальше будет сложнее: начальник станет чаще проверять помещение, а времени на укрытие будет меньше. Готов к уровню ${currentLevel}?`;
-      startBtn.textContent = `Начать уровень ${currentLevel}`;
-    } else {
-      sfx.caught();
-      overlayTitle.textContent = '🚨 Попался с поличным!';
-      overlayText.textContent = 'Начальник открыл дверь и увидел Семёнова с гаечным ключом у смесителя. Премии точно не будет!';
-      startBtn.textContent = 'Попробовать снова';
-    }
-  }
-
-  function updateVisuals(timeSec) {
-    const pct = Math.min(100, Math.floor(progress));
-    progressFill.style.width = pct + '%';
-    percentText.textContent = pct + '%';
-
-    if (isHidden) {
-      semenov.setAttribute('transform', 'translate(378, 378) scale(0.8)');
-      hideBtn.classList.add('active');
-      hideBtn.textContent = '🛁 В укрытии (Нажми, чтобы выйти)';
-    } else {
-      semenov.setAttribute('transform', 'translate(178, 295)');
-      hideBtn.classList.remove('active');
-      hideBtn.textContent = '🛁 Спрятаться в ванну';
-    }
-
-    if (isWorking && !isHidden) {
-      const angle = Math.sin(timeSec * 28) * 18;
-      wrenchArm.setAttribute('transform', `translate(19, 16) rotate(${angle})`);
-    } else {
-      wrenchArm.setAttribute('transform', 'translate(19, 16) rotate(0)');
-    }
-
-    if (progress >= 100) {
-      faucetGroup.setAttribute('opacity', '0');
-    } else {
-      faucetGroup.setAttribute('opacity', '1');
-      const wobble = isWorking ? Math.sin(timeSec * 35) * (progress * 0.06) : 0;
-      faucetGroup.setAttribute('transform', `translate(268, 315) rotate(${wobble})`);
-    }
-
-    if (bossPhase === 'away') {
-      doorLeaf.setAttribute('transform', 'scale(1, 1)');
-      bossChar.setAttribute('opacity', '0');
-      statusBanner.textContent = isHidden ? 'Ты в укрытии. Начальника нет.' : 'Тихо... Откручивай смеситель!';
-      statusBanner.className = 'status-banner';
-    } else if (bossPhase === 'approaching') {
-      doorLeaf.setAttribute('transform', 'scale(1, 1)');
-      bossChar.setAttribute('opacity', '0');
-      statusBanner.textContent = '👣 Шаги начальника! Прячься!';
-      statusBanner.className = 'status-banner status-warn';
-    } else if (bossPhase === 'peeking') {
-      doorLeaf.setAttribute('transform', 'scale(0.18, 1)');
-      bossChar.setAttribute('opacity', '1');
-      statusBanner.textContent = '👀 НАЧАЛЬНИК СМОТРИТ!';
-      statusBanner.className = 'status-banner status-danger';
-    }
-  }
-
-  function gameLoop(now) {
-    if (state !== 'playing') return;
-    const dt = (now - lastTime) / 1000;
-    lastTime = now;
-    const timeSec = now / 1000;
-
-    if (isWorking && !isHidden) {
-      progress += dt * getDifficulty().workRate;
-      wrenchSoundTimer -= dt;
-      if (wrenchSoundTimer <= 0) {
-        sfx.wrench();
-        wrenchSoundTimer = 0.22;
-      }
-      if (progress >= 100) {
-        progress = 100;
-        updateVisuals(timeSec);
-        endGame(true);
-        return;
-      }
-    }
-
-    phaseTimer -= dt;
-    if (bossPhase === 'away') {
-      if (phaseTimer <= 0) {
-        bossPhase = 'approaching';
-        const difficulty = getDifficulty();
-        phaseTimer = difficulty.approachMin + Math.random() * difficulty.approachRange;
-        stepSoundTimer = 0;
-      }
-    } else if (bossPhase === 'approaching') {
-      stepSoundTimer -= dt;
-      if (stepSoundTimer <= 0) {
-        sfx.footstep();
-        stepSoundTimer = 0.35;
-      }
-      if (phaseTimer <= 0) {
-        bossPhase = 'peeking';
-        const difficulty = getDifficulty();
-        phaseTimer = difficulty.peekMin + Math.random() * difficulty.peekRange;
-        sfx.doorCreak();
-      }
-    } else if (bossPhase === 'peeking') {
-      if (!isHidden) {
-        updateVisuals(timeSec);
-        endGame(false);
-        return;
-      }
-      if (phaseTimer <= 0) {
-        bossPhase = 'away';
-        const difficulty = getDifficulty();
-        phaseTimer = difficulty.waitMin + Math.random() * difficulty.waitRange;
-      }
-    }
-
-    updateVisuals(timeSec);
-    requestAnimationFrame(gameLoop);
-  }
-</script>
-</body>
-</html>
