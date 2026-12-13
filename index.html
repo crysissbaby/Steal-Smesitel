@@ -416,12 +416,12 @@
 
     <!-- Стартовый / финальный экран -->
     <div class="overlay" id="overlay">
-      <h2 id="overlayTitle">Операция «Смеситель»</h2>
+      <h2 id="overlayTitle">Спизди смеситель</h2>
       <p id="overlayText">Введи своё имя, чтобы попасть в таблицу лидеров. Спизди у начальника смеситель за пол ляма и не попадись начальнику!</p>
       <input id="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="Твоё имя" aria-label="Имя игрока">
       <button class="btn-start" id="saveNameBtn" type="button">Сохранить имя</button>
       <p id="nameStatus" class="name-status">Сначала введи имя брух</p>
-      <button class="btn-start" id="startBtn" type="button" disabled>Играть</button>
+      <button class="btn-start" id="startBtn" type="button" disabled>Спиздить</button>
       <div id="leaderboard" class="leaderboard">
         <h3>🏆 Пидорасики</h3>
         <ol id="leaderboardList"><li class="empty-leaderboard">Пока здесь никого нет</li></ol>
@@ -719,14 +719,14 @@
     if (won) {
       saveWin();
       sfx.win();
-      overlayTitle.textContent = `🎉 Уровень ${currentLevel} пройден!`;
+      overlayTitle.textContent = `Смеситель спизжен!`;
       currentLevel += 1;
-      overlayText.textContent = `Отличная работа, ${playerName}! Но дальше будет сложнее: начальник станет чаще проверять помещение, а времени на укрытие будет меньше. Готов к уровню ${currentLevel}?`;
-      startBtn.textContent = `Начать уровень ${currentLevel}`;
+      overlayText.textContent = `Отличная работа, ${playerName}! Но дальше будет сложнее: начальник станет чаще пердеть, а времени на укрытие будет меньше. Готов к уровню ${currentLevel}?`;
+      startBtn.textContent = `Спиздить еще один ${currentLevel}`;
     } else {
       sfx.caught();
-      overlayTitle.textContent = '🚨 Попался с поличным!';
-      overlayText.textContent = 'Начальник открыл дверь и увидел Семёнова с гаечным ключом у смесителя. Премии точно не будет!';
+      overlayTitle.textContent = 'Пизда 🥶🥶🥶';
+      overlayText.textContent = 'Начальник открыл дверь и отхуярил Семёнова гаечным ключом по горбу. -aura';
       startBtn.textContent = 'Попробовать снова';
     }
   }
@@ -739,11 +739,11 @@
     if (isHidden) {
       semenov.setAttribute('transform', 'translate(378, 378) scale(0.8)');
       hideBtn.classList.add('active');
-      hideBtn.textContent = '🛁 В укрытии (Нажми, чтобы выйти)';
+      hideBtn.textContent = '🛁 Дрочим (Нажми, чтобы выйти)';
     } else {
       semenov.setAttribute('transform', 'translate(178, 295)');
       hideBtn.classList.remove('active');
-      hideBtn.textContent = '🛁 Спрятаться в ванну';
+      hideBtn.textContent = '🛁 Подрочить';
     }
 
     if (isWorking && !isHidden) {
@@ -764,17 +764,17 @@
     if (bossPhase === 'away') {
       doorLeaf.setAttribute('transform', 'scale(1, 1)');
       bossChar.setAttribute('opacity', '0');
-      statusBanner.textContent = isHidden ? 'Ты в укрытии. Начальника нет.' : 'Тихо... Откручивай смеситель!';
+      statusBanner.textContent = isHidden ? 'Ты дрочишь в ванне. Начальника нет.' : 'Тихо... Спизди смеситель!';
       statusBanner.className = 'status-banner';
     } else if (bossPhase === 'approaching') {
       doorLeaf.setAttribute('transform', 'scale(1, 1)');
       bossChar.setAttribute('opacity', '0');
-      statusBanner.textContent = '👣 Шаги начальника! Прячься!';
+      statusBanner.textContent = 'Начальник идёт срать! Прячься!';
       statusBanner.className = 'status-banner status-warn';
     } else if (bossPhase === 'peeking') {
       doorLeaf.setAttribute('transform', 'scale(0.18, 1)');
       bossChar.setAttribute('opacity', '1');
-      statusBanner.textContent = '👀 НАЧАЛЬНИК СМОТРИТ!';
+      statusBanner.textContent = 'НАЧАЛЬНИК НАПЕРДЕЛ!';
       statusBanner.className = 'status-banner status-danger';
     }
   }
